@@ -141,7 +141,7 @@ func Release() error {
 	args = append(args, "release", "--clean")
 
 	if os.Getenv("GITHUB_REPOSITORY") != "helm/chart-releaser" {
-		args = append(args, "--skip=docker")
+		args = append(args, "--skip=docker,sign")
 	}
 
 	return sh.RunV("goreleaser", args...)
